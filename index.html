@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Learn English in Hindi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --orange: #FF6D00;
+  --yellow: #FFD600;
+  --green:  #00C853;
+  --dark:   #0A0A0F;
+  --dark2:  #12121A;
+  --card:   #1A1520;
+  --white:  #FFF8F0;
+  --muted:  #B0A090;
+  --grad:   linear-gradient(135deg, #FF6D00, #FFD600);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--dark);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.75;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(255,109,0,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,109,0,.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  padding: 16px 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(10,10,15,.88);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255,109,0,.15);
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.25rem; font-weight: 800;
+  background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  text-decoration: none; display: flex; align-items: center; gap: 8px;
+}
+.nav-logo .emoji { font-size: 1.1rem; -webkit-text-fill-color: initial; }
+.nav-links { display: flex; gap: 6px; }
+.nav-links a {
+  color: var(--muted); text-decoration: none; font-size: .83rem;
+  padding: 6px 14px; border-radius: 999px;
+  border: 1px solid transparent;
+  transition: all .2s;
+}
+.nav-links a:hover { color: var(--white); border-color: rgba(255,109,0,.3); }
+.nav-links a.active {
+  color: var(--orange);
+  background: rgba(255,109,0,.1);
+  border-color: rgba(255,109,0,.3);
+}
+
+/* ── PAGE WRAP ── */
+.page-wrap {
+  position: relative; z-index: 1;
+  max-width: 820px; margin: 0 auto;
+  padding: 56px 5% 80px;
+  display: none;
+}
+.page-wrap.active { display: block; animation: fadeUp .5s ease both; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── HEADER ── */
+.page-header { margin-bottom: 48px; }
+.header-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 18px; border-radius: 999px;
+  background: rgba(255,109,0,.1);
+  border: 1px solid rgba(255,109,0,.3);
+  color: var(--orange); font-size: .78rem; font-weight: 700;
+  margin-bottom: 22px;
+  letter-spacing: .04em; text-transform: uppercase;
+}
+.page-header h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 800; line-height: 1.1; margin-bottom: 16px;
+}
+.page-header h1 span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.meta-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 8px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08);
+  font-size: .8rem; color: var(--muted);
+}
+.meta-badge.green { background: rgba(0,200,83,.08); border-color: rgba(0,200,83,.25); color: var(--green); }
+.meta-badge.orange { background: rgba(255,109,0,.08); border-color: rgba(255,109,0,.25); color: var(--orange); }
+
+/* ── SUMMARY BOX ── */
+.summary-box {
+  background: linear-gradient(135deg, rgba(255,109,0,.12), rgba(255,214,0,.06));
+  border: 1.5px solid rgba(255,109,0,.3);
+  border-left: 4px solid var(--orange);
+  border-radius: 0 18px 18px 0;
+  padding: 20px 24px; margin-bottom: 44px;
+}
+.summary-box p { color: var(--white); font-size: .96rem; line-height: 1.7; }
+.summary-box strong { color: var(--orange); }
+
+/* ── TOC ── */
+.toc {
+  background: var(--card);
+  border: 1px solid rgba(255,109,0,.18);
+  border-radius: 20px; padding: 24px 28px; margin-bottom: 44px;
+}
+.toc-title {
+  font-family: 'Syne', sans-serif; font-size: .9rem; font-weight: 800;
+  color: var(--orange); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
+@media(max-width:500px) { .toc-grid { grid-template-columns: 1fr; } }
+.toc a {
+  color: var(--muted); text-decoration: none; font-size: .87rem;
+  padding: 3px 0; transition: color .2s;
+  display: flex; align-items: center; gap: 7px;
+}
+.toc a:hover { color: var(--orange); }
+.toc a::before { content: '→'; color: var(--orange); opacity: .5; font-size: .8rem; }
+
+/* ── SECTIONS ── */
+.policy-section {
+  margin-bottom: 52px; padding-bottom: 52px;
+  border-bottom: 1px solid rgba(255,109,0,.1);
+}
+.policy-section:last-child { border-bottom: none; margin-bottom: 0; }
+.section-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+.section-num {
+  flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px;
+  background: var(--grad); display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-size: .95rem; font-weight: 800; color: #fff;
+}
+.section-header h2 { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; margin-top: 8px; }
+.policy-section p  { color: var(--muted); margin-bottom: 14px; font-size: .95rem; line-height: 1.75; }
+.policy-section ul { color: var(--muted); padding-left: 20px; margin-bottom: 14px; }
+.policy-section li { margin-bottom: 9px; font-size: .95rem; line-height: 1.6; }
+.policy-section strong { color: var(--white); }
+.policy-section a  { color: var(--orange); text-underline-offset: 3px; }
+
+/* Info grids */
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0; }
+@media(max-width:540px) { .info-grid { grid-template-columns: 1fr; } }
+.info-chip {
+  background: var(--card); border: 1px solid rgba(255,109,0,.18);
+  border-radius: 14px; padding: 16px 18px;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.info-chip .ic-icon { font-size: 1.3rem; flex-shrink: 0; }
+.info-chip h4 { font-family: 'Syne', sans-serif; font-size: .9rem; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+.info-chip p  { color: var(--muted); font-size: .82rem; line-height: 1.5; margin: 0; }
+
+/* Highlight rows */
+.highlight-row {
+  display: flex; align-items: flex-start; gap: 12px;
+  background: rgba(0,200,83,.07); border: 1px solid rgba(0,200,83,.2);
+  border-radius: 12px; padding: 14px 18px; margin: 16px 0;
+}
+.highlight-row .hr-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+.highlight-row p { color: var(--white); font-size: .92rem; margin: 0; line-height: 1.6; }
+
+/* Contact card */
+.contact-card {
+  background: linear-gradient(135deg, rgba(255,109,0,.14), rgba(255,214,0,.06));
+  border: 1.5px solid rgba(255,109,0,.3);
+  border-radius: 24px; padding: 36px; text-align: center;
+}
+.contact-card .cc-icon { font-size: 2.5rem; margin-bottom: 14px; }
+.contact-card h3 { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
+.contact-card p { color: var(--muted); margin-bottom: 24px; font-size: .93rem; }
+.contact-btn {
+  display: inline-block; padding: 13px 32px; border-radius: 999px;
+  background: var(--grad); color: #fff;
+  text-decoration: none; font-weight: 700; font-size: .92rem;
+  transition: opacity .2s, transform .2s;
+}
+.contact-btn:hover { opacity: .85; transform: translateY(-2px); }
+
+/* ── MARKETING PAGE SPECIFIC ── */
+.hero-section {
+  text-align: center; padding: 20px 0 60px;
+}
+.hero-section h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+.hero-section h1 span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-section .sub { color: var(--muted); font-size: 1.08rem; max-width: 520px; margin: 0 auto 36px; line-height: 1.7; }
+.store-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
+.store-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 13px 26px; border-radius: 14px;
+  text-decoration: none; font-weight: 600; font-size: .92rem;
+  transition: transform .2s, opacity .2s;
+}
+.store-btn:hover { transform: translateY(-3px); opacity: .88; }
+.store-btn.gplay { background: var(--grad); color: #fff; }
+.store-btn.apple { background: rgba(255,255,255,.07); color: var(--white); border: 1px solid rgba(255,255,255,.15); }
+.store-btn .btn-icon { font-size: 1.3rem; }
+
+.app-preview {
+  background: var(--card);
+  border: 1px solid rgba(255,109,0,.2);
+  border-radius: 28px; padding: 48px 32px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 60px; min-height: 200px;
+  position: relative; overflow: hidden;
+}
+.app-preview::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255,109,0,.15), transparent 70%);
+}
+.app-preview .preview-inner { position: relative; z-index: 1; text-align: center; }
+.app-preview .preview-inner .big-emoji { font-size: 5rem; display: block; margin-bottom: 12px; }
+.app-preview .preview-inner p { color: var(--muted); font-size: .9rem; }
+
+.features-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 60px; }
+@media(max-width:620px) { .features-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:400px) { .features-grid { grid-template-columns: 1fr; } }
+.feat-card {
+  background: var(--card);
+  border: 1px solid rgba(255,109,0,.15);
+  border-radius: 18px; padding: 22px 18px;
+  transition: border-color .2s, transform .2s;
+}
+.feat-card:hover { border-color: rgba(255,109,0,.4); transform: translateY(-4px); }
+.feat-card .feat-icon { font-size: 1.8rem; margin-bottom: 12px; display: block; }
+.feat-card h4 { font-family: 'Syne', sans-serif; font-size: .95rem; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+.feat-card p  { color: var(--muted); font-size: .82rem; line-height: 1.5; margin: 0; }
+
+.stats-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  margin-bottom: 60px;
+}
+@media(max-width:480px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+.stat-card {
+  background: linear-gradient(135deg, rgba(255,109,0,.1), rgba(255,214,0,.04));
+  border: 1px solid rgba(255,109,0,.2);
+  border-radius: 18px; padding: 24px 18px; text-align: center;
+}
+.stat-card .stat-num {
+  font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800;
+  background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  display: block; line-height: 1;
+}
+.stat-card .stat-label { color: var(--muted); font-size: .8rem; margin-top: 6px; display: block; }
+
+.cta-block {
+  background: linear-gradient(135deg, rgba(255,109,0,.15), rgba(255,214,0,.07));
+  border: 1.5px solid rgba(255,109,0,.3);
+  border-radius: 28px; padding: 48px 36px; text-align: center;
+}
+.cta-block h2 { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; margin-bottom: 12px; }
+.cta-block p  { color: var(--muted); margin-bottom: 28px; font-size: .96rem; }
+
+/* ── SUPPORT PAGE ── */
+.faq-list { margin-bottom: 44px; }
+.faq-item {
+  background: var(--card); border: 1px solid rgba(255,109,0,.15);
+  border-radius: 16px; margin-bottom: 12px; overflow: hidden;
+}
+.faq-q {
+  padding: 18px 20px; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  font-weight: 600; font-size: .95rem; color: var(--white);
+  user-select: none;
+  transition: background .2s;
+}
+.faq-q:hover { background: rgba(255,109,0,.06); }
+.faq-q .faq-arrow { color: var(--orange); font-size: 1rem; transition: transform .25s; }
+.faq-item.open .faq-q .faq-arrow { transform: rotate(180deg); }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height .3s ease, padding .3s ease;
+  padding: 0 20px;
+  color: var(--muted); font-size: .92rem; line-height: 1.7;
+}
+.faq-item.open .faq-a { max-height: 300px; padding: 0 20px 18px; }
+
+.support-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 44px; }
+@media(max-width:500px) { .support-grid { grid-template-columns: 1fr; } }
+.support-card {
+  background: var(--card); border: 1px solid rgba(255,109,0,.15);
+  border-radius: 18px; padding: 24px 20px;
+  text-align: center; transition: border-color .2s, transform .2s;
+  text-decoration: none;
+}
+.support-card:hover { border-color: rgba(255,109,0,.4); transform: translateY(-3px); }
+.support-card .sc-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+.support-card h4 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+.support-card p  { color: var(--muted); font-size: .82rem; line-height: 1.5; margin: 0; }
+
+/* ── FOOTER ── */
+footer {
+  position: relative; z-index: 1;
+  border-top: 1px solid rgba(255,255,255,.06);
+  padding: 28px 5%;
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 14px;
+}
+footer .f-logo {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+footer .f-links { display: flex; gap: 16px; flex-wrap: wrap; }
+footer .f-links a { color: var(--muted); text-decoration: none; font-size: .82rem; transition: color .2s; }
+footer .f-links a:hover { color: var(--white); }
+footer p { color: var(--muted); font-size: .78rem; }
+
+@media(max-width:540px){
+  .toc { padding: 18px 20px; }
+  .contact-card { padding: 28px 20px; }
+  .cta-block { padding: 32px 20px; }
+  .nav-links a { padding: 5px 10px; font-size: .76rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="?page=market" class="nav-logo"><span class="emoji">📚</span> Learn English</a>
+  <div class="nav-links">
+    <a href="?page=market" id="nav-market">App</a>
+    <a href="?page=support" id="nav-support">Support</a>
+    <a href="?page=privacy" id="nav-privacy">Privacy</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     MARKETING PAGE  ?page=market
+═══════════════════════════════════════════ -->
+<div class="page-wrap" id="page-market">
+
+  <div class="hero-section">
+    <span class="header-tag">🇮🇳 Hindi → English</span>
+    <h1>Learn English<br/><span>the Smart Way</span></h1>
+    <p class="sub">Master English from Hindi with structured lessons, real-world phrases, and zero ads — completely free, forever.</p>
+    <div class="store-btns">
+      <a href="#" class="store-btn gplay"><span class="btn-icon">▶</span> Google Play</a>
+      <a href="#" class="store-btn apple"><span class="btn-icon">🍎</span> App Store</a>
+    </div>
+  </div>
+
+  <div class="app-preview">
+    <div class="preview-inner">
+      <span class="big-emoji">📱</span>
+      <p>Lessons · Grammar · Vocabulary · Phrases</p>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <span class="stat-num">500+</span>
+      <span class="stat-label">Lessons</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Free & Ad-free</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">0</span>
+      <span class="stat-label">Data Collected</span>
+    </div>
+  </div>
+
+  <div class="features-grid">
+    <div class="feat-card"><span class="feat-icon">📖</span><h4>Structured Lessons</h4><p>Step-by-step lessons from beginner to advanced level.</p></div>
+    <div class="feat-card"><span class="feat-icon">🗣️</span><h4>Real Phrases</h4><p>Everyday English phrases with Hindi explanations.</p></div>
+    <div class="feat-card"><span class="feat-icon">📝</span><h4>Grammar Guide</h4><p>Simple grammar rules explained in Hindi for clarity.</p></div>
+    <div class="feat-card"><span class="feat-icon">🌙</span><h4>Dark & Light Mode</h4><p>Study comfortably day or night with theme options.</p></div>
+    <div class="feat-card"><span class="feat-icon">📴</span><h4>Fully Offline</h4><p>No internet needed. Learn anywhere, anytime.</p></div>
+    <div class="feat-card"><span class="feat-icon">🔒</span><h4>Private by Design</h4><p>Zero tracking. Your progress stays on your device.</p></div>
+  </div>
+
+  <div class="cta-block">
+    <h2>Start Learning Today — <span style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">It's Free</span></h2>
+    <p>No sign-up. No ads. No subscriptions. Just open the app and start.</p>
+    <div class="store-btns">
+      <a href="#" class="store-btn gplay"><span class="btn-icon">▶</span> Google Play</a>
+      <a href="#" class="store-btn apple"><span class="btn-icon">🍎</span> App Store</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SUPPORT PAGE  ?page=support
+═══════════════════════════════════════════ -->
+<div class="page-wrap" id="page-support">
+
+  <div class="page-header">
+    <span class="header-tag">🛠️ Help Center</span>
+    <h1>Support <span>Center</span></h1>
+    <div class="meta-row">
+      <span class="meta-badge green">✅ Replies within 48 hrs</span>
+      <span class="meta-badge orange">📱 Android &amp; iOS</span>
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <p><strong>Need help?</strong> Browse the FAQs below. If you still have questions, send us an email — we read every message and reply within 48 hours.</p>
+  </div>
+
+  <div class="support-grid">
+    <a href="mailto:support@learnenglishapp.com" class="support-card">
+      <span class="sc-icon">📩</span>
+      <h4>Email Support</h4>
+      <p>support@learnenglishapp.com — we reply within 48 hours.</p>
+    </a>
+    <a href="?page=privacy" class="support-card">
+      <span class="sc-icon">🔒</span>
+      <h4>Privacy Policy</h4>
+      <p>Learn how we protect your data (spoiler: we collect none).</p>
+    </a>
+  </div>
+
+  <!-- FAQs -->
+  <div class="policy-section">
+    <div class="section-header">
+      <div class="section-num">❓</div>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-q">How do I reset my progress?<span class="faq-arrow">▾</span></div>
+        <div class="faq-a">Go to <strong>Settings → Reset All Progress</strong> inside the app. This will clear all your completed lessons and preferences. Alternatively, clear the app data from your device Settings → Apps → Learn English → Clear Data.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Does the app work offline?<span class="faq-arrow">▾</span></div>
+        <div class="faq-a">Yes! Learn English is fully offline. All lesson content is bundled inside the app. You do not need an internet connection at any time.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Is the app really free? No hidden charges?<span class="faq-arrow">▾</span></div>
+        <div class="faq-a">100% free. No in-app purchases, no subscriptions, no premium tiers, and no advertisements. All content is available from the moment you install.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">My progress was lost after reinstalling. Why?<span class="faq-arrow">▾</span></div>
+        <div class="faq-a">Progress is saved only on your device. Uninstalling the app removes all data. We do not sync to the cloud, so reinstalling starts fresh. This is by design to protect your privacy.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">How do I change the text size or theme?<span class="faq-arrow">▾</span></div>
+        <div class="faq-a">Open the app and go to <strong>Settings</strong>. You will find options to switch between dark and light mode, and to adjust the text size to your preference.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Is the app safe for children?<span class="faq-arrow">▾</span></div>
+        <div class="faq-a">Absolutely. No accounts, no ads, no tracking, and no communication with external servers. The app is fully compliant with COPPA and GDPR-K. Children of all ages can use it safely.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">The app is crashing. What should I do?<span class="faq-arrow">▾</span></div>
+        <div class="faq-a">Try force-closing and reopening the app. If the issue continues, uninstall and reinstall the latest version from the Play Store or App Store. If the problem persists, email us at <a href="mailto:support@learnenglishapp.com">support@learnenglishapp.com</a> with your device model and Android/iOS version.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">How do I report a mistake in a lesson?<span class="faq-arrow">▾</span></div>
+        <div class="faq-a">We appreciate corrections! Email us at <a href="mailto:support@learnenglishapp.com">support@learnenglishapp.com</a> with the lesson name and the specific error. We update content regularly.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="policy-section">
+    <div class="section-header">
+      <div class="section-num">📩</div>
+      <h2>Still Need Help?</h2>
+    </div>
+    <div class="contact-card">
+      <div class="cc-icon">📩</div>
+      <h3>Contact Support</h3>
+      <p>Describe your issue and we'll get back to you within 48 hours.</p>
+      <a href="mailto:support@learnenglishapp.com" class="contact-btn">Send Us an Email →</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PRIVACY PAGE  ?page=privacy
+═══════════════════════════════════════════ -->
+<div class="page-wrap" id="page-privacy">
+
+  <div class="page-header">
+    <span class="header-tag">🔒 Legal Document</span>
+    <h1>Privacy <span>Policy</span></h1>
+    <div class="meta-row">
+      <span class="meta-badge orange">📅 Last updated: June 2025</span>
+      <span class="meta-badge green">✅ No data collected</span>
+      <span class="meta-badge">📱 Android &amp; iOS</span>
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <p><strong>Simple summary:</strong> Learn English does <strong>not collect, store, or share any personal data.</strong> No account needed. No ads. No tracking. Your lesson progress is saved only on your device and never sent anywhere.</p>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">📋 Table of Contents</div>
+    <div class="toc-grid">
+      <a href="#info">Information We Collect</a>
+      <a href="#storage">Local Data Storage</a>
+      <a href="#third">Third-Party Services</a>
+      <a href="#children">Children's Privacy</a>
+      <a href="#rights">Your Rights</a>
+      <a href="#security">Data Security</a>
+      <a href="#changes">Policy Changes</a>
+      <a href="#pcontact">Contact Us</a>
+    </div>
+  </div>
+
+  <div class="policy-section" id="info">
+    <div class="section-header"><div class="section-num">01</div><h2>Information We Collect</h2></div>
+    <p>Learn English is built on a <strong>zero data collection</strong> principle. We genuinely collect nothing about you.</p>
+    <div class="info-grid">
+      <div class="info-chip"><div class="ic-icon">👤</div><div><h4>No Personal Info</h4><p>No name, email, phone, or any identifier required.</p></div></div>
+      <div class="info-chip"><div class="ic-icon">📍</div><div><h4>No Location</h4><p>We never access or track your location data.</p></div></div>
+      <div class="info-chip"><div class="ic-icon">📊</div><div><h4>No Analytics</h4><p>No usage tracking, crash reports, or analytics SDKs.</p></div></div>
+      <div class="info-chip"><div class="ic-icon">📢</div><div><h4>No Ads</h4><p>Zero advertisements. No ad network integration.</p></div></div>
+    </div>
+    <p>The only data that exists in the app is your personal lesson progress — and that stays entirely on your own device.</p>
+  </div>
+
+  <div class="policy-section" id="storage">
+    <div class="section-header"><div class="section-num">02</div><h2>Local Data Storage</h2></div>
+    <p>Learn English saves your learning preferences and progress <strong>locally on your device</strong> using SharedPreferences storage. This includes:</p>
+    <ul>
+      <li>Which lessons you have <strong>marked as completed</strong></li>
+      <li>Your preferred <strong>theme</strong> (dark or light mode)</li>
+      <li>Your selected <strong>text size</strong> preference</li>
+    </ul>
+    <div class="highlight-row">
+      <span class="hr-icon">✅</span>
+      <p>This data is <strong>stored only on your device</strong>, never transmitted to any server, never backed up to the cloud, fully deleted when you uninstall the app, and always under your complete control.</p>
+    </div>
+    <p>You can delete all stored data at any time by going to <strong>Settings → Reset All Progress</strong> inside the app, or by clearing the app data from your device settings.</p>
+  </div>
+
+  <div class="policy-section" id="third">
+    <div class="section-header"><div class="section-num">03</div><h2>Third-Party Services</h2></div>
+    <p>Learn English does <strong>not integrate</strong> with any third-party service that could access your data:</p>
+    <ul>
+      <li>❌ No advertising networks (AdMob, Meta, etc.)</li>
+      <li>❌ No analytics platforms (Firebase, Mixpanel, etc.)</li>
+      <li>❌ No social media SDKs (Facebook, Google Sign-In, etc.)</li>
+      <li>❌ No crash reporting tools (Crashlytics, Sentry, etc.)</li>
+      <li>❌ No payment processors of any kind</li>
+      <li>❌ No cloud sync or backup services</li>
+    </ul>
+    <p>The app is distributed through <strong>Google Play Store</strong> and <strong>Apple App Store</strong>. Their respective privacy policies apply to the download process. Please review <a href="https://policies.google.com/privacy" target="_blank">Google's Privacy Policy</a> and <a href="https://www.apple.com/legal/privacy/" target="_blank">Apple's Privacy Policy</a>.</p>
+  </div>
+
+  <div class="policy-section" id="children">
+    <div class="section-header"><div class="section-num">04</div><h2>Children's Privacy</h2></div>
+    <p>Learn English is designed to be <strong>completely safe for all ages</strong>, including children and students.</p>
+    <div class="highlight-row">
+      <span class="hr-icon">🧒</span>
+      <p>Parents and guardians can be fully confident that their children's use of Learn English involves <strong>no data collection, no tracking, no advertising, and no communication with external servers</strong>.</p>
+    </div>
+    <p>This app is compliant with:</p>
+    <ul>
+      <li><strong>COPPA</strong> — Children's Online Privacy Protection Act</li>
+      <li><strong>GDPR-K</strong> — General Data Protection Regulation (children's provisions)</li>
+      <li><strong>DPDP Act</strong> — India's Digital Personal Data Protection Act</li>
+    </ul>
+  </div>
+
+  <div class="policy-section" id="rights">
+    <div class="section-header"><div class="section-num">05</div><h2>Your Rights</h2></div>
+    <p>Since we collect no personal data, all your data is already entirely in your hands:</p>
+    <div class="info-grid">
+      <div class="info-chip"><div class="ic-icon">👁️</div><div><h4>View Your Data</h4><p>Open app Settings to see your progress and preferences anytime.</p></div></div>
+      <div class="info-chip"><div class="ic-icon">🗑️</div><div><h4>Delete Your Data</h4><p>Use "Reset All Progress" in Settings, or clear app data from device settings.</p></div></div>
+      <div class="info-chip"><div class="ic-icon">📦</div><div><h4>Data Portability</h4><p>All data lives on your device. You already own it completely.</p></div></div>
+      <div class="info-chip"><div class="ic-icon">🚫</div><div><h4>Right to Object</h4><p>Nothing to object to — we process zero personal data.</p></div></div>
+    </div>
+    <p>If you are located in the EU/EEA, you have additional rights under GDPR. Since we process no personal data on our end, there is nothing for us to provide, correct, or erase on our servers.</p>
+  </div>
+
+  <div class="policy-section" id="security">
+    <div class="section-header"><div class="section-num">06</div><h2>Data Security</h2></div>
+    <p>Your progress data is protected by your device's own security mechanisms — PIN, fingerprint, face unlock, and device-level encryption. Since we transmit <strong>no data over the internet</strong>, there is no risk of interception or server-side breach.</p>
+    <div class="highlight-row">
+      <span class="hr-icon">🛡️</span>
+      <p>The safest data is data that was never collected in the first place. That's our security model.</p>
+    </div>
+  </div>
+
+  <div class="policy-section" id="changes">
+    <div class="section-header"><div class="section-num">07</div><h2>Changes to This Policy</h2></div>
+    <p>We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated "Last updated" date at the top.</p>
+    <p>For significant changes, we will notify users through an <strong>in-app notice</strong> on the next app launch. Our commitment to <strong>zero data collection</strong> will never change.</p>
+  </div>
+
+  <div class="policy-section" id="pcontact">
+    <div class="section-header"><div class="section-num">08</div><h2>Contact Us</h2></div>
+    <p>Have questions about this privacy policy? We're happy to help and typically respond within 48 hours.</p>
+    <div class="contact-card">
+      <div class="cc-icon">📩</div>
+      <h3>Get in Touch</h3>
+      <p>Privacy questions, concerns, or feedback — we read every message.</p>
+      <a href="mailto:support@learnenglishapp.com" class="contact-btn">Send Us an Email →</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="f-logo">📚 Learn English</span>
+  <div class="f-links">
+    <a href="?page=market">Home</a>
+    <a href="?page=support">Support</a>
+    <a href="?page=privacy">Privacy Policy</a>
+  </div>
+  <p>© 2025 Learn English. All rights reserved.</p>
+</footer>
+
+<script>
+  // ── Router ──
+  function getPage() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('page') || 'market';
+  }
+
+  function showPage(page) {
+    const valid = ['market', 'support', 'privacy'];
+    const target = valid.includes(page) ? page : 'market';
+
+    document.querySelectorAll('.page-wrap').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(el => el.classList.remove('active'));
+
+    const pageEl = document.getElementById('page-' + target);
+    const navEl  = document.getElementById('nav-' + target);
+    if (pageEl) pageEl.classList.add('active');
+    if (navEl)  navEl.classList.add('active');
+
+    // Update <title>
+    const titles = { market: 'Learn English in Hindi', support: 'Support – Learn English', privacy: 'Privacy Policy – Learn English' };
+    document.title = titles[target] || 'Learn English';
+
+    window.scrollTo(0, 0);
+  }
+
+  // Handle nav clicks without full reload
+  document.querySelectorAll('a[href^="?page="]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const page = new URLSearchParams(link.getAttribute('href').slice(1)).get('page');
+      history.pushState({}, '', '?page=' + page);
+      showPage(page);
+    });
+  });
+
+  // Handle browser back/forward
+  window.addEventListener('popstate', () => showPage(getPage()));
+
+  // Init
+  showPage(getPage());
+
+  // ── FAQ accordion ──
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
